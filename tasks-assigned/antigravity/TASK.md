@@ -1,2 +1,2 @@
 # Antigravity task
-Work only in projects/tournament-app. Redesign UI/UX, keep IDs/links/roles/scoring working. Flat white, ink, blue, Inter. No slop. Give mobile + desktop screenshots: home, fixtures, live scoring. Update TASKS.md.
+Frontend UI/UX for projects/tournament-app. Shuttlefix style, full gradient background, no logo, better animations/avatars, cricket like Cricbuzz, badminton court live, football timeline. Mobile + desktop screenshots. Update TASKS.md.
