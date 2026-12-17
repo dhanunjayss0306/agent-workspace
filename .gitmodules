@@ -1,0 +1,3 @@
+[submodule "projects/tournament-app"]
+	path = projects/tournament-app
+	url = https://github.com/dhanunjayss0306/tournament-app.git

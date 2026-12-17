@@ -1,2 +1,2 @@
 # Copilot task
-Small fixes, code completion, review comments.
+Small fixes and review comments in projects/tournament-app only. Do not redesign. Update REVIEW.md.

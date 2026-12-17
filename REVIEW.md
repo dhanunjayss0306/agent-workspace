@@ -1,2 +1,6 @@
 # Review checklist
-UI clean, no slop, buttons work, mobile ok, logic correct, no fake data, proof screenshot/test.
+- UI: flat white/ink/blue, Inter, mobile first, no slop, screenshots attached
+- UX: home to fixtures to live scoring clear, roles clear, buttons work
+- Logic: roles, IDs, join/team, badminton service box, cricket, football, undo/finish, no Reset
+- Tests: exact command, passing result, no fake claims
+- Sync: localStorage now, Firebase only when config real
