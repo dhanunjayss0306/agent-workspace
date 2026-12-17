@@ -13,7 +13,7 @@ Status UPDATE 17 Dec evening: Codex scoring engine done (a2d9ead, tests 15/15). 
   - Verification: `npm run typecheck` (`tsc --noEmit`) passed, `npm run build` (`next build`) passed across all 10 App Router routes, `packages/scoring-engine` `npm test` 15/15 passed.
   - Screenshot proof (`C:\Users\dhanu\.gemini\antigravity\brain\39e266f1-b03d-4cbf-896b-f34fa147b558\screenshots\nextjs\`): `home-desktop.png`, `home-mobile.png`, `fixtures-desktop.png`, `cricket-live-desktop.png`, `badminton-live-desktop.png`, `football-live-desktop.png`, `scorer-badminton-mobile.png`, `scorer-cricket-mobile.png` (zero console errors, zero horizontal overflow, interactive badminton court `11-9` -> `12-9` & `SERVE (RIGHT)` + cricket `SIX!` `32/1` -> `38/1` verified).
 - Codex: backend/logic owner, not only checker. Next milestones: wire Supabase Auth, PostgreSQL schema, RLS policies, and Supabase Realtime into `apps/web` (replacing local `BroadcastChannel` + `localStorage` store in `apps/web/src/lib/store.tsx`). Do not redesign UI.
-- OmniRoute: review Antigravity UI + Codex logic, fix small issues with auto/best-coding, fallback if Codex/Antigravity low quota.
+- OmniRoute: review complete in commit 24aaad4. `apps/web` typecheck passed, `apps/web` build passed, scoring engine tests 15/15.
 - Copilot: small fixes and review comments only.
 - Muse: coordinator. Check UI/UX screenshots and code, verify Codex tests, assign fixes, final close only with proof.
 
