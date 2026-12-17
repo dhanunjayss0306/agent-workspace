@@ -14,8 +14,10 @@ type Tab = 'overview' | 'fixtures' | 'bracket' | 'leaderboard';
 
 export default function TournamentDetailPage() {
   const params = useParams<{ id: string }>();
-  const { store } = useDo4You();
+  const { store, assignVolunteerByEmail, lastError } = useDo4You();
   const [tab, setTab] = useState<Tab>('overview');
+  const [volunteerEmail, setVolunteerEmail] = useState('');
+  const [assignmentMessage, setAssignmentMessage] = useState<string | null>(null);
 
   const tournament = store.tournaments.find((t) => t.id === params.id);
   const matches = useMemo(
@@ -41,7 +43,22 @@ export default function TournamentDetailPage() {
     );
   }
 
-  const canScore = store.session.role === 'umpire' || store.session.role === 'organizer';
+  const canScore = (matchId: string) => store.session.role === 'main_admin'
+    || (store.session.role === 'volunteer_host' && store.session.assignedMatchIds.includes(matchId));
+
+  const assignHost = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setAssignmentMessage(null);
+    try {
+      const firstMatch = matches[0];
+      if (!firstMatch) throw new Error('Create the tournament match before assigning a host.');
+      await assignVolunteerByEmail(firstMatch.id, volunteerEmail);
+      setAssignmentMessage('Volunteer Host assigned to this match.');
+      setVolunteerEmail('');
+    } catch (caught) {
+      setAssignmentMessage(caught instanceof Error ? caught.message : 'Unable to assign this Volunteer Host.');
+    }
+  };
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-6 space-y-5">
@@ -116,6 +133,20 @@ export default function TournamentDetailPage() {
         </div>
       </section>
 
+      {store.session.role === 'main_admin' && matches[0] && (
+        <section className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+          <div>
+            <h2 className="text-sm font-bold text-[#0F172A]">Assign Volunteer Host</h2>
+            <p className="text-xs text-slate-500 mt-1">Enter the approved Google account email. Hosts can score only matches assigned to them.</p>
+          </div>
+          <form onSubmit={(event) => void assignHost(event)} className="flex flex-col sm:flex-row gap-2">
+            <input type="email" required value={volunteerEmail} onChange={(event) => setVolunteerEmail(event.target.value)} placeholder="volunteer@example.com" className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" className="rounded-lg bg-[#0071E3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005BB5]">Assign to match</button>
+          </form>
+          {(assignmentMessage || lastError) && <p role="status" className="text-xs text-slate-600">{assignmentMessage || lastError}</p>}
+        </section>
+      )}
+
       {tab === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 space-y-3">
@@ -126,7 +157,7 @@ export default function TournamentDetailPage() {
               </div>
             ) : (
               matches.map((m) => (
-                <MatchListRow key={m.id} match={m} tournamentName={tournament.name} showScorerLink={canScore} />
+                <MatchListRow key={m.id} match={m} tournamentName={tournament.name} showScorerLink={canScore(m.id)} />
               ))
             )}
           </div>
@@ -156,7 +187,7 @@ export default function TournamentDetailPage() {
       {tab === 'fixtures' && (
         <div className="space-y-3">
           {matches.map((m) => (
-            <MatchListRow key={m.id} match={m} tournamentName={tournament.name} showScorerLink={canScore} />
+            <MatchListRow key={m.id} match={m} tournamentName={tournament.name} showScorerLink={canScore(m.id)} />
           ))}
         </div>
       )}

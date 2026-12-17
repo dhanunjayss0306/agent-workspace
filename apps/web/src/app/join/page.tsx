@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useDo4You } from '@/lib/store';
@@ -16,12 +16,17 @@ function JoinTournamentInner() {
   const [playersText, setPlayersText] = useState('');
   const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const canRegister = store.session.role === 'player';
+
+  useEffect(() => {
+    if (!captainName && store.session.role === 'player') setCaptainName(store.session.name);
+  }, [captainName, store.session.name, store.session.role]);
 
   const matchedTournament = store.tournaments.find(
     (t) => t.code.toUpperCase() === code.trim().toUpperCase()
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     if (!matchedTournament) {
@@ -38,15 +43,19 @@ function JoinTournamentInner() {
       .filter(Boolean);
     if (players.length === 0) players.push(captainName.trim());
 
-    registerTeam({
-      tournamentId: matchedTournament.id,
-      teamName: teamName.trim(),
-      captainName: captainName.trim(),
-      players,
-    });
-    setSubmittedId(matchedTournament.id);
-    setTeamName('');
-    setPlayersText('');
+    try {
+      await registerTeam({
+        tournamentId: matchedTournament.id,
+        teamName: teamName.trim(),
+        captainName: captainName.trim(),
+        players,
+      });
+      setSubmittedId(matchedTournament.id);
+      setTeamName('');
+      setPlayersText('');
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Unable to submit the registration.');
+    }
   };
 
   return (
@@ -60,6 +69,12 @@ function JoinTournamentInner() {
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
         <form onSubmit={handleSubmit} className="md:col-span-3 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          {!canRegister && (
+            <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">
+              {store.session.role === 'visitor' ? 'Sign in with Google as a Player to register.' : 'Registrations are available to Player accounts.'}
+              {store.session.role === 'visitor' && <Link href="/login" className="ml-1 font-bold underline">Login</Link>}
+            </div>
+          )}
           <div>
             <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Tournament ID</label>
             <input
@@ -116,7 +131,7 @@ function JoinTournamentInner() {
           {error && <p className="text-xs font-semibold text-[#DC2626]">{error}</p>}
           {submittedId && (
             <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs font-semibold text-[#059669]">
-              Registration confirmed.{' '}
+            Registration received and awaiting Main Admin approval.{' '}
               <Link href={`/tournaments/${submittedId}`} className="underline">
                 View Tournament Hub
               </Link>
@@ -125,6 +140,7 @@ function JoinTournamentInner() {
 
           <button
             type="submit"
+            disabled={!canRegister}
             className="w-full py-2.5 px-4 rounded-xl bg-[#0071E3] text-white text-sm font-semibold hover:bg-[#005BB5]"
           >
             Submit Registration

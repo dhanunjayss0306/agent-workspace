@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@do4you/scoring-engine": "file:../../packages/scoring-engine",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^12.0.0",
     "lucide-react": "^0.475.0",
     "next": "^15.1.7",

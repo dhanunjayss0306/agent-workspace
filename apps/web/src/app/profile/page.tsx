@@ -6,11 +6,23 @@ import { useDo4You } from '@/lib/store';
 import { User, Trophy, Users } from 'lucide-react';
 
 export default function PlayerProfilePage() {
-  const { store, resetDemoStore } = useDo4You();
+  const { store } = useDo4You();
 
   const tournamentMap = new Map(store.tournaments.map((t) => [t.id, t]));
   const totalTeams = store.registrations.length;
   const totalTournaments = new Set(store.registrations.map((r) => r.tournamentId)).size;
+
+  if (store.session.role === 'visitor') {
+    return (
+      <main className="max-w-2xl mx-auto px-4 py-10">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
+          <h1 className="text-xl font-bold text-[#0F172A]">Sign in to view your profile</h1>
+          <p className="text-sm text-slate-600">Player profiles and registrations are linked to your Google account.</p>
+          <Link href="/login" className="inline-flex rounded-lg bg-[#0071E3] px-4 py-2.5 text-sm font-semibold text-white">Login with Google</Link>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-6 space-y-6">
@@ -21,7 +33,7 @@ export default function PlayerProfilePage() {
             <User className="w-7 h-7" />
           </div>
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">{store.session.role}</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">{store.session.role.replace('_', ' ')}</div>
             <h1 className="text-2xl font-extrabold text-[#0F172A]">{store.session.name}</h1>
             <p className="text-xs text-slate-500 mt-0.5">
               Verified counts below reflect actual workspace registrations (zero invented career stats).
@@ -87,15 +99,6 @@ export default function PlayerProfilePage() {
         )}
       </section>
 
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={resetDemoStore}
-          className="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100"
-        >
-          Restore Demo Data
-        </button>
-      </div>
     </main>
   );
 }

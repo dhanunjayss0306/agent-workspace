@@ -4,7 +4,7 @@ import type {
   Side,
 } from '@do4you/scoring-engine';
 
-export type UserRole = 'spectator' | 'organizer' | 'umpire' | 'player';
+export type UserRole = 'visitor' | 'main_admin' | 'volunteer_host' | 'player';
 
 export type TournamentFormat = 'Knockout' | 'Round Robin' | 'League' | 'Group + Knockout';
 
@@ -23,7 +23,6 @@ export interface TournamentRecord {
   teamSize: number;
   status: 'open' | 'live' | 'completed';
   organizerName: string;
-  isDemo?: boolean;
 }
 
 export interface MatchRecord {
@@ -33,7 +32,6 @@ export interface MatchRecord {
   courtOrGround: string;
   scheduledTime: string;
   assignedUmpire: string;
-  isDemo?: boolean;
   engine: ScoringMatch;
 }
 
@@ -49,6 +47,8 @@ export interface RegistrationRecord {
 
 export interface SessionState {
   role: UserRole;
+  userId: string | null;
+  email: string | null;
   name: string;
   assignedMatchIds: string[];
 }

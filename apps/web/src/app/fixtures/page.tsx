@@ -27,7 +27,7 @@ export default function FixturesPage() {
     [store.matches, sport, status]
   );
 
-  const canScore = store.session.role === 'umpire' || store.session.role === 'organizer';
+  const isMainAdmin = store.session.role === 'main_admin';
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-6 space-y-5">
@@ -93,7 +93,7 @@ export default function FixturesPage() {
               key={m.id}
               match={m}
               tournamentName={tournamentMap.get(m.tournamentId)?.name}
-              showScorerLink={canScore}
+              showScorerLink={isMainAdmin || (store.session.role === 'volunteer_host' && store.session.assignedMatchIds.includes(m.id))}
             />
           ))
         )}

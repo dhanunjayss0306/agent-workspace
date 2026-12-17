@@ -41,7 +41,7 @@ export default function TournamentsDirectoryPage() {
           >
             Join with ID
           </Link>
-          {store.session.role === 'organizer' && (
+          {store.session.role === 'main_admin' && (
             <Link
               href="/admin/tournaments/new"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0071E3] text-white text-sm font-semibold hover:bg-[#005BB5]"

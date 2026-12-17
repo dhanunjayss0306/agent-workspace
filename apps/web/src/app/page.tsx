@@ -33,7 +33,7 @@ export default function HomePage() {
     [store.matches]
   );
 
-  const showScorer = store.session.role === 'umpire' || store.session.role === 'organizer';
+  const isMainAdmin = store.session.role === 'main_admin';
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-8">
@@ -65,7 +65,7 @@ export default function HomePage() {
               <Calendar className="w-4 h-4 text-slate-500" />
               All Fixtures
             </Link>
-            {store.session.role === 'organizer' && (
+            {isMainAdmin && (
               <Link
                 href="/admin/tournaments/new"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-semibold hover:bg-slate-800"
@@ -157,7 +157,7 @@ export default function HomePage() {
                   key={m.id}
                   match={m}
                   tournamentName={tournamentMap.get(m.tournamentId)?.name}
-                  showScorerLink={showScorer}
+                  showScorerLink={isMainAdmin || (store.session.role === 'volunteer_host' && store.session.assignedMatchIds.includes(m.id))}
                 />
               ))
             )}

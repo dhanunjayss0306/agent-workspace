@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDo4You } from '@/lib/store';
@@ -11,40 +11,40 @@ const STEPS = ['1. Basic Info', '2. Sport & Format', '3. Teams & Fixtures', '4. 
 
 export default function CreateTournamentPage() {
   const router = useRouter();
-  const { store, setRole, createTournament } = useDo4You();
+  const { store, createTournament, lastError } = useDo4You();
   const [step, setStep] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const [name, setName] = useState('');
-  const [organizerName, setOrganizerName] = useState(store.session.name || 'Tournament Organizer');
-  const [venue, setVenue] = useState('Andhra University Ground');
-  const [location, setLocation] = useState('Visakhapatnam, India');
+  const [organizerName, setOrganizerName] = useState('');
+  const [venue, setVenue] = useState('');
+  const [location, setLocation] = useState('');
 
   const [sport, setSport] = useState<Sport>('cricket');
   const [format, setFormat] = useState<TournamentFormat>('Knockout');
 
   const [maxTeams, setMaxTeams] = useState(8);
   const [teamSize, setTeamSize] = useState(11);
-  const [startDate, setStartDate] = useState('2026-12-20');
-  const [endDate, setEndDate] = useState('2026-12-22');
-  const [registrationDeadline, setRegistrationDeadline] = useState('2026-12-19');
-  const [initialTeamsText, setInitialTeamsText] = useState('AU Warriors\nBeach Road Blasters\nWaltair XI\nMVP Strikers');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const [registrationDeadline, setRegistrationDeadline] = useState('');
+  const [initialTeamsText, setInitialTeamsText] = useState('');
 
-  if (store.session.role !== 'organizer') {
+  useEffect(() => {
+    if (!organizerName && store.session.role === 'main_admin') setOrganizerName(store.session.name);
+  }, [organizerName, store.session.name, store.session.role]);
+
+  if (store.session.role !== 'main_admin') {
     return (
       <main className="max-w-xl mx-auto px-4 py-10">
         <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
           <h1 className="text-xl font-bold text-[#0F172A]">Organizer Access Required</h1>
           <p className="text-sm text-slate-600">
-            Only the Organizer / Main Admin can create tournaments. Switch to the Organizer preview role to test the SportinU-style creation wizard.
+            Only the provisioned Main Admin account can create tournaments.
           </p>
           <div className="flex gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setRole('organizer', 'Main Organizer')}
-              className="px-4 py-2.5 rounded-lg bg-[#0071E3] text-white text-sm font-semibold"
-            >
-              Switch to Organizer Role
-            </button>
+            <Link href="/login" className="px-4 py-2.5 rounded-lg bg-[#0071E3] text-white text-sm font-semibold">Sign in</Link>
             <Link href="/tournaments" className="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold">
               Back to Tournaments
             </Link>
@@ -54,13 +54,26 @@ export default function CreateTournamentPage() {
     );
   }
 
-  const handlePublish = () => {
+  const handlePublish = async () => {
     const sideNames = initialTeamsText
       .split('\n')
       .map((s) => s.trim())
       .filter(Boolean);
-    const created = createTournament({
-      name: name.trim() || `${sport.toUpperCase()} Championship 2026`,
+    if (!name.trim()) {
+      setError('Enter a tournament name.');
+      setStep(0);
+      return;
+    }
+    if (sideNames.length !== 2) {
+      setError('Enter exactly two participants to create the one upcoming match.');
+      setStep(2);
+      return;
+    }
+    setError(null);
+    setSaving(true);
+    try {
+      const created = await createTournament({
+      name: name.trim(),
       sport,
       format,
       location,
@@ -72,8 +85,13 @@ export default function CreateTournamentPage() {
       teamSize,
       organizerName,
       sideNames,
-    });
-    router.push(`/tournaments/${created.id}`);
+      });
+      router.push(`/tournaments/${created.id}`);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Unable to publish this tournament.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -84,6 +102,8 @@ export default function CreateTournamentPage() {
           Step-by-step setup for Cricket, Badminton, or Football. Generates a Tournament ID and initial fixtures immediately.
         </p>
       </div>
+
+      {(error || lastError) && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error || lastError}</p>}
 
       {/* SportinU step tabs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -114,7 +134,7 @@ export default function CreateTournamentPage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Vizag Winter Cup 2026"
+                placeholder="Enter tournament name"
                 className="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm"
               />
             </div>
@@ -254,12 +274,13 @@ export default function CreateTournamentPage() {
 
             <div>
               <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
-                Initial Matchup Teams / Players (one per line, pairs into fixtures)
+              Participants (enter exactly two names for the one match)
               </label>
               <textarea
                 rows={4}
                 value={initialTeamsText}
                 onChange={(e) => setInitialTeamsText(e.target.value)}
+                placeholder={'Participant A\nParticipant B'}
                 className="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm"
               />
             </div>
@@ -270,7 +291,7 @@ export default function CreateTournamentPage() {
           <div className="space-y-3 text-sm">
             <h2 className="text-base font-bold text-[#0F172A]">Review Tournament Settings</h2>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-              <div><strong>Name:</strong> {name.trim() || `${sport.toUpperCase()} Championship 2026`}</div>
+              <div><strong>Name:</strong> {name.trim() || 'Not entered'}</div>
               <div><strong>Sport &amp; Format:</strong> <span className="capitalize">{sport}</span> • {format}</div>
               <div><strong>Venue:</strong> {venue}, {location}</div>
               <div><strong>Dates:</strong> {startDate} to {endDate} (Reg closes {registrationDeadline})</div>
@@ -301,11 +322,12 @@ export default function CreateTournamentPage() {
           ) : (
             <button
               type="button"
-              onClick={handlePublish}
+              onClick={() => void handlePublish()}
+              disabled={saving}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#059669] text-white text-sm font-bold hover:bg-emerald-700"
             >
               <Check className="w-4 h-4" />
-              Publish Tournament
+              {saving ? 'Publishing…' : 'Publish Tournament'}
             </button>
           )}
         </div>

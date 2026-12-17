@@ -21,7 +21,6 @@ export default function ScorerConsolePage() {
     store,
     lastError,
     clearError,
-    setRole,
     startMatchById,
     recordBadmintonRally,
     recordCricketDelivery,
@@ -81,9 +80,8 @@ export default function ScorerConsolePage() {
   }
 
   const palette = SPORT_PALETTES[match.engine.sport];
-  const isAuthorized =
-    store.session.role === 'organizer' ||
-    (store.session.role === 'umpire' && store.session.assignedMatchIds.includes(match.id));
+  const isAuthorized = store.session.role === 'main_admin'
+    || (store.session.role === 'volunteer_host' && store.session.assignedMatchIds.includes(match.id));
 
   if (!isAuthorized) {
     return (
@@ -91,16 +89,10 @@ export default function ScorerConsolePage() {
         <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
           <h1 className="text-xl font-bold text-[#0F172A]">Umpire / Scorer Access Required</h1>
           <p className="text-sm text-slate-600">
-            Only an assigned Umpire / Volunteer or the Tournament Organizer can score this match. Switch to the Umpire preview role below or return to the spectator view.
+            Only the Main Admin or a Volunteer Host assigned to this match can record scores.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setRole('umpire', 'Assigned Umpire')}
-              className={`px-4 py-2.5 rounded-lg text-white text-sm font-semibold ${palette.accentBg} ${palette.accentHover}`}
-            >
-              Switch to Umpire Role
-            </button>
+            {store.session.role === 'visitor' && <Link href="/login" className={`px-4 py-2.5 rounded-lg text-white text-sm font-semibold ${palette.accentBg} ${palette.accentHover}`}>Sign in</Link>}
             <Link
               href={`/match/${match.id}`}
               className="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-[#0F172A]"

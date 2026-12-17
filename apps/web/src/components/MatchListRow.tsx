@@ -63,9 +63,6 @@ export function MatchListRow({
             {match.engine.sport}
           </span>
           <span className="truncate font-medium text-slate-600">{tournamentName || match.roundLabel}</span>
-          {match.isDemo && (
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Demo</span>
-          )}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           {isLive && (

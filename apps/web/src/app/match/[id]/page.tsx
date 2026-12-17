@@ -29,9 +29,8 @@ export default function MatchCenterPage() {
 
   const tournament = store.tournaments.find((t) => t.id === match.tournamentId);
   const tournamentMatches = store.matches.filter((m) => m.tournamentId === match.tournamentId);
-  const canScore =
-    store.session.role === 'organizer' ||
-    (store.session.role === 'umpire' && store.session.assignedMatchIds.includes(match.id));
+  const canScore = store.session.role === 'main_admin'
+    || (store.session.role === 'volunteer_host' && store.session.assignedMatchIds.includes(match.id));
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-6">
