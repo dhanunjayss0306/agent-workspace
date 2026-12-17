@@ -5,3 +5,5 @@ Codex: backend/logic/tests owner. Auth structure, roles, scoring logic, tests, b
 OmniRoute: auto/best-coding review, fixes, fallback if quota low.
 Copilot: small fixes, review comments.
 Rules: check quota/context first, low limit stop and tell coordinator. Update TASKS.md status with proof. No fake data/metrics. Do4You style: Shuttlefix-like, full gradient background, no logo.
+
+Fonts: headings Space Grotesk, body Inter. Do not use plain default font look.
