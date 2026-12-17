@@ -246,7 +246,7 @@ export function CricketMatchView({
                     const b = deliveryLabel(d);
                     const total = deliveryTotalRuns(d);
                     const desc = d.wicketKind
-                      ? `WICKET (${d.wicketKind.replace('_', ' ')}) — ${bowlingTeamName} strike.`
+                      ? `WICKET (${d.wicketKind.replace('_', ' ')}), ${bowlingTeamName} strike.`
                       : d.extraType !== 'none'
                       ? `${d.extraType.replace(/_/g, ' ').toUpperCase()}, ${total} run${total === 1 ? '' : 's'} added.`
                       : d.runs === 4

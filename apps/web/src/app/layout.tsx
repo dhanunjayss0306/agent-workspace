@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Do4You — International Sports Tournament & Live Scoring',
+  title: 'Do4You, International Sports Tournament & Live Scoring',
   description: 'Live scoring, tournament creation, fixtures, scorecards, and standings for Cricket, Badminton, and Football.',
 };
 

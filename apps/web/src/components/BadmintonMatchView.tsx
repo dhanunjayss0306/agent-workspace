@@ -178,10 +178,10 @@ export function BadmintonMatchView({
                 </span>
               ) : state.result ? (
                 <span className="font-semibold text-[#059669]">
-                  Match completed — Winner: {state.result.winnerSide === 'A' ? match.engine.teams.A : match.engine.teams.B}
+                  Match completed. Winner: {state.result.winnerSide === 'A' ? match.engine.teams.A : match.engine.teams.B}
                 </span>
               ) : (
-                <span>Match upcoming — {match.scheduledTime}</span>
+                <span>Match upcoming. {match.scheduledTime}</span>
               )}
             </div>
             <span className="text-slate-400">BWF 21-point rally scoring, cap 30</span>

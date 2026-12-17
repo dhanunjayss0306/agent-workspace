@@ -4,7 +4,7 @@
 App location: projects/tournament-app (git submodule, repo dhanunjayss0306/tournament-app)
 Live: GitHub Pages v5. Current app: static HTML/CSS/JS, localStorage, Firebase sync not configured, no tests, no package.json.
 
-Status UPDATE 17 Dec evening: Rebuild decided — Next.js + Supabase, Phase 1 cricket/badminton/football end-to-end. Muse coordinator only, does not do frontend/backend. Antigravity DOWN, research later. Static app GitHub HEAD 26c1f70 (Codex: clean setup/account flows, logic tests 10/10, Google auth roles Main Admin/Volunteer Host/Player, Firebase rules/functions, volunteer Google Form Apps Script, SETUP.md) is legacy reference for the rebuild, not the future build. Local UI passes b2224d4 and 02b85f6 are UNPUSHED and REJECTED by user (palettes none of 6, elements placed without his say-so) — do not push, do not redo. Design pending his reference screenshots (Sofascore, Cricbuzz, Google Sports, SportsinU, Sportsbd, Festrops + animations, one line each `use this for ___ page`); no agent starts UI until he sends them and says where each goes. Scoring engine milestone is implemented in packages/scoring-engine; next: tournament creation/registration/fixtures, then live match centre, standings, and profiles. Out of scope until he verifies: tennis/basketball/volleyball/table tennis/kabaddi, payments, certificates, broadcast overlays, push notifications.
+Status UPDATE 17 Dec evening: Codex scoring engine done (a2d9ead, tests 15/15). Antigravity Next.js UI done (4b3ce16, apps/web). OmniRoute review in progress. Next: Codex wires Supabase Auth, database and Realtime into apps/web.
 
 ### Assignments
 - Antigravity: DONE (Next.js UI in `apps/web` built strictly from `REFERENCES.md` + `MASTER-PLAN.md`, wired to `@do4you/scoring-engine`).
@@ -18,8 +18,8 @@ Status UPDATE 17 Dec evening: Rebuild decided — Next.js + Supabase, Phase 1 cr
 - Muse: coordinator. Check UI/UX screenshots and code, verify Codex tests, assign fixes, final close only with proof.
 
 ### Order
-1. Pull latest. Codex tests + logic fixes first (Antigravity down).
-2. Antigravity UI polish + screenshots when back.
+1. DONE: Pull latest and Codex scoring engine tests.
+2. DONE: Antigravity Next.js UI and screenshot proof.
 3. OmniRoute/Copilot review.
 4. Muse final check.
 
