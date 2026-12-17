@@ -2,9 +2,9 @@
 
 ## Tournament app (Do4You) rebuild
 App location: projects/tournament-app (git submodule, repo dhanunjayss0306/tournament-app)
-Live: GitHub Pages v5. Current app: static HTML/CSS/JS, localStorage, Firebase sync not configured, no tests, no package.json.
+Live: GitHub Pages v5. App remains static HTML/CSS/JS. Firebase project values are intentionally not present in the public repository.
 
-Status: Tasks assigned to all agents. Muse coordinator only. Antigravity frontend, Codex backend/tests, OmniRoute review/fallback, Copilot small fixes.
+Status: App changes are published to the tournament-app `main` branch at `26c1f70`. The parent repo records this submodule revision. Proof: `node smoke.test.js .` passed; `node --test tests/logic.test.js` passed 10/10; syntax checks and `git diff --check` passed. Firebase values/form/deployment remain owner setup.
 
 ### Assignments
 - Antigravity: DOWN for now, research later. Muse did UI/UX pass. Original task: UI/UX redesign only inside projects/tournament-app. Keep all IDs, links, roles, scoring controls working. Flat white #FFFFFF, ink #1D1D1F, blue #0071E3, Inter. No purple, gradients, glow, fake metrics, emoji icons, em dashes. Proof: screenshots home, fixtures, live scoring mobile + desktop. Update this file status.
