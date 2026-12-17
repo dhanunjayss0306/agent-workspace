@@ -4,10 +4,10 @@
 App location: projects/tournament-app (git submodule, repo dhanunjayss0306/tournament-app)
 Live: GitHub Pages v5. Current app: static HTML/CSS/JS, localStorage, Firebase sync not configured, no tests, no package.json.
 
-Status: NOT done. Codex was blocked because app was not in agent-workspace checkout. Fixed by adding submodule. Antigravity UI work is not in shared repo yet.
+Status: Muse UI/UX pass done locally in submodule, screenshots verified mobile + desktop. Antigravity down for now, research later. Codex backend/tests still pending. Push pending.
 
 ### Assignments
-- Antigravity: UI/UX redesign only inside projects/tournament-app. Keep all IDs, links, roles, scoring controls working. Flat white #FFFFFF, ink #1D1D1F, blue #0071E3, Inter. No purple, gradients, glow, fake metrics, emoji icons, em dashes. Proof: screenshots home, fixtures, live scoring mobile + desktop. Update this file status.
+- Antigravity: DOWN for now, research later. Muse did UI/UX pass. Original task: UI/UX redesign only inside projects/tournament-app. Keep all IDs, links, roles, scoring controls working. Flat white #FFFFFF, ink #1D1D1F, blue #0071E3, Inter. No purple, gradients, glow, fake metrics, emoji icons, em dashes. Proof: screenshots home, fixtures, live scoring mobile + desktop. Update this file status.
 - Codex: backend/logic owner, not only checker. Create tests, run them, fix logic bugs in app.js/sync.js. Cover roles, tournament IDs, join/team, badminton service box, cricket scoring, football scoring, undo/finish, no Reset. Report exact test command and result. Do not redesign UI.
 - OmniRoute: review Antigravity UI + Codex logic, fix small issues with auto/best-coding, fallback if Codex/Antigravity low quota.
 - Copilot: small fixes and review comments only.
